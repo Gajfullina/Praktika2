@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта фестиваля — Зелёная волна — Сочи</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .map-container {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        .map-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .zone {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .tooltip {
+            visibility: hidden;
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%; /* Располагаем выше зоны */
+            left: 50%;
+            margin-left: -60px;
+            width: 120px;
+        }
+        .zone:hover .tooltip {
+            visibility: visible;
+        }
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent var(--dark) transparent;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 L70 30 L50 50 L30 30 Z" fill="#fff"/>
+                    <circle cx="50" cy="50" r="20" fill="none" stroke="#fff" stroke-width="2"/>
+                </svg>
+                <span>Зелёная волна — Сочи</span>
+            </div>
+            <nav>
+                <a href="index.html" class="btn">На главную</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Карта фестиваля</h1>
+        <p>Изучите зоны фестиваля и найдите то, что интересно именно вам!</p>
+
+
+        <div class="map-container">
+            <!-- Пример карты (замените на реальное изображение) -->
+            <img src="media/img/map-placeholder.png" alt="Карта фестиваля" class="map-image">
+
+
+            <!-- Зона 1: Главная сцена -->
+            <div class="zone" style="top: 20%; left: 30%;">
+                1
+                <div class="tooltip">Главная сцена<br>Выступления, церемонии</div>
+            </div>
+
+            <!-- Зона 2: Эко-мастерские -->
+            <div class="zone" style="top: 40%; left: 60%;">
+                2
+                <div class="tooltip">Эко-мастерские<br>Обучение и практика</div>
+            </div>
+
+
+            <!-- Зона 3: Зона переработки -->
+            <div class="zone" style="top: 70%; left: 25%;">
+                3
+                <div class="tooltip">Зона переработки<br>Сбор и сортировка отходов</div>
+            </div>
+
+            <!-- Зона 4: Детская зона -->
+            <div class="zone" style="top: 50%; left: 80%;">
+                4
+                <div class="tooltip">Детская зона<br>Игры и квесты для детей</div>
+            </div>
+        </div>
+
+
+        <section style="margin-top: 3rem;">
+            <h2>Легенда карты</h2>
+            <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <li style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 20px; height: 20px; background-color: var(--secondary); border-radius: 50%;"></div>
+                    <span>Основные зоны</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 20px; height: 20px; background-color: #4CAF50; border-radius: 50%;"></div>
+                    <span>Информационные стойки</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 20px; height: 20px; background-color: #FF9800; border-radius: 50%;"></div>
+                    <span>Пункты питания</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 20px; height: 20px; background-color: #2196F3; border-radius: 50%;"></div>
+                    <span>Зоны отдыха</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="container" style="padding: 2rem 0; text-align: center;">
+            <p>&copy; 2025 Зелёная волна — Сочи. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

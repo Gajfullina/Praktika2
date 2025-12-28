@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Зелёная волна — Сочи</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            text-align: center;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--light);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        .activities-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1.5rem;
+        }
+        .activities-list li {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .badge {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 L70 30 L50 50 L30 30 Z" fill="#fff"/>
+                    <circle cx="50" cy="50" r="20" fill="none" stroke="#fff" stroke-width="2"/>
+                </svg>
+                <span>Зелёная волна — Сочи</span>
+            </div>
+            <nav>
+                <a href="index.html" class="btn">На главную</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Личный кабинет участника</h1>
+
+        <div class="profile-card">
+            <div class="avatar">👤</div>
+            <h2>Иван Петров</h2>
+            <p>Участник фестиваля «Зелёная волна — Сочи»</p>
+            <p><strong>Статус:</strong> Подтверждён</p>
+            <p><strong>Дата регистрации:</strong> 15.04.2025</p>
+                        <div class="activities-list">
+                <li>
+                    <span class="badge">15.05.2025</span>
+                    Эко-лекция «Переработка пластика»
+                    <span style="float: right; color: #4CAF50;">✓ Посещено</span>
+                </li>
+                <li>
+                    <span class="badge">16.05.2025</span>
+                    Мастер-класс «Создание эко-сумки»
+                    <span style="float: right; color: #FF9800;">Ожидает</span>
+                </li>
+                <li>
+                    <span class="badge">17.05.2025</span>
+                    Акция «Посади дерево»
+                    <span style="float: right; color: #FF9800;">Ожидает</span>
+                </li>
+            </div>
+
+
+            <div style="margin-top: 2rem; text-align: left;">
+                <h3>Ваши достижения</h3>
+                <div style="display: flex; align-items: center; gap: 1rem; margin: 1rem 0;">
+                    <div style="width: 50px; height: 50px; background-color: #FFEB3B; border-radius: 50%; display: flex; align-items: center; justify-content: center;">🏅</div>
+                    <div>
+                        <strong>Активный участник</strong><br>
+                        Посещено 3 мероприятия
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 50px; height: 50px; background-color: #4CAF50; border-radius: 50%; display: flex; align-items: center; justify-content: center;">🌱</div>
+                    <div>
+                        <strong>Зелёный герой</strong><br>
+                        Посажено 5 деревьев
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" style="margin-top: 2rem;">Редактировать профиль</button>
+            <button class="btn" style="background-color: #f44336; margin-left: 1rem;">Выйти</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container" style="padding: 2rem 0; text-align: center;">
+            <p>&copy; 2025 Зелёная волна — Сочи. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Пример обработки клика по кнопке "Редактировать профиль"
+        document.querySelector('.btn').addEventListener('click', function(e) {
+            if (e.target.textContent === 'Редактировать профиль') {
+                alert('Функция редактирования профиля пока в разработке.');
+            }
+        });
+    </script>
+</body>
+</html>

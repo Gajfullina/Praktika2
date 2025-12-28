@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зелёная волна — Сочи</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   <header class="site-header">
+    <div class="container header-inner">
+      </a>
+            <nav>
+                <div class="nav-links">
+                    <a href="#program">Программа фестиваля</a>
+                    <a href="map.html">Карта фестиваля</a>
+                    <a href="#volunteer">Стать волонтёром</a>
+                    <a href="workshop.html">Эко‑мастерские</a>
+                    <a href="#footer">Контакты</a>
+                </div>
+                <a href="account.html" class="btn">Личный кабинет</a>
+                <div class="hamburger">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Фестиваль «Зелёная волна — Сочи: Наш дом, наша планета»</h1>
+        <p>Присоединяйтесь к крупнейшему экологическому событию года! Вместе мы сделаем Сочи чище и зеленее.</p>
+        <a href="#program" class="btn">Узнать программу</a>
+        <a href="#registration" class="btn">Зарегистрироваться</a>
+    </section>
+
+    <section class="program-section container" id="program">
+        <h2>Программа фестиваля</h2>
+        <div class="program-grid">
+            <div class="card">
+                <div class="card-header">10:00–12:00<br>Главная сцена</div>
+                <div class="card-body">
+                    <h3>Открытие фестиваля</h3>
+                    <p>Торжественная церемония с участием эко-активистов и представителей администрации.</p>
+                    <span class="tag">Лекция</span>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="participation-section container">
+        <h2>Стать частью фестиваля</h2>
+        <div class="participation-grid">
+            <div class="role-card">
+                <h3>Участник</h3>
+                <p>Посетите мастер-классы, участвуйте в акциях и узнайте, как помочь природе.</p>
+                <ul>
+                    <li>Доступ ко всем зонам фестиваля</li>
+                    <li>Подарки за активность</li>
+                    <li>Сертификаты участия</li>
+                </ul>
+                <a href="#registration" class="btn">Заполнить анкету</a>
+            </div>
+            <div class="role-card">
+                <h3>Волонтёр</h3>
+                <p>Помогите организовать фестиваль и станьте частью большой команды.</p>
+                <ul>
+                    <li>Обучение и поддержка</li>
+                    <li>Уникальные сувениры</li>
+                    <li>Рекомендательное письмо</li>
+                </ul>
+                <a href="#registration" class="btn">Заполнить анкету</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="registration">
+        <h2>Предварительная регистрация</h2>
+        <form class="registration-form" onsubmit="location.href='thankyou.html'; return false;">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="role">Тип участия</label>
+                <select id="role" required>
+                    <option value="участник">Участник</option>
+                    <option value="волонтёр">Волонтёр</option>
+                </select>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="agree" required>
+                <label for="agree">Я согласен на обработку персональных данных и рассылку</label>
+            </div>
+            <button type="submit" class="btn">Отправить заявку</button>
+        </form>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Зелёная волна — Сочи</div>
+                    <p>Наш дом, наша планета</p>
+                </div>
+                <div class="contact-info">
+                    <p><a href="tel:+78621234567">Телефон: +7 (862) 123-45-67</a></p>
+                    <p><a href="mailto:wave@sochi-eco.ru">Email: wave@sochi-eco.ru</a></p>
+                </div>
+                <div class="footer-nav">
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="map.html">Карта фестиваля</a></li>
+                        <li><a href="account.html">Личный кабинет</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Адаптивное меню
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>

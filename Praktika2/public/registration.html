@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — Зелёная волна — Сочи</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 L70 30 L50 50 L30 30 Z" fill="#fff"/>
+                    <circle cx="50" cy="50" r="20" fill="none" stroke="#fff" stroke-width="2"/>
+                </svg>
+                <span>Зелёная волна — Сочи</span>
+            </div>
+            <nav>
+                <a href="index.html" class="btn">На главную</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Регистрация участника/волонтёра</h1>
+        
+        <!-- Ступень 1: Выбор роли -->
+        <div class="participation-grid" style="margin: 2rem 0;">
+            <div class="role-card" onclick="location.href='#step2?role=участник';">
+                <h3>Я Участник</h3>
+                <p>Выберите активности и присоединяйтесь к празднику!</p>
+            </div>
+            <div class="role-card" onclick="location.href='#step2?role=волонтёр';">
+                <h3>Я</h3>
+            </div>
+        </div>
+
+        <!-- Ступень 2: Персональные данные -->
+        <section id="step2" style="margin-top: 3rem;">
+            <h2>Персональные данные</h2>
+            <form class="registration-form" onsubmit="location.href='thankyou.html'; return false;">
+                <div class="form-group">
+                    <label for="firstName">Имя *</label>
+                    <input type="text" id="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Фамилия *</label>
+                    <input type="text" id="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="birthDate">Дата рождения *</label>
+                    <input type="date" id="birthDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Номер телефона *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">Город *</label>
+                    <input type="text" list="cities" id="city" required>
+                    <datalist id="cities">
+                        <option value="Сочи">
+                        <option value="Адлер">
+                        <option value="Красная Поляна">
+                        <!-- Добавить другие города из media/text/cities.txt -->
+                    </datalist>
+                </div>
+
+                <!-- Ступень 3: Дополнительная информация -->
+                <div id="additional-info" style="margin-top: 2rem;">
+                    <h3>Дополнительная информация</h3>
+                    <!-- Для участника -->
+                    <div id="participant-info" style="display: none;">
+                        <div class="form-group">
+                            <label>Выберите интересующие вас активности:</label>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <label><input type="checkbox" name="activity"> Эко-лекции</label>
+                                <label><input type="checkbox" name="activity"> Мастер-классы по переработке</label>
+                                <label><input type="checkbox" name="activity"> Посади дерево</label>
+                                <!-- Другие активности из media/text/activities.txt -->
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="groupSize">Количество человек в группе (1–10):</label>
+                            <input type="number" id="groupSize" min="1" max="10" value="1">
+                        </div>
+                    </div>
+
+                    <!-- Для волонтёра -->
+                    <div id="volunteer-info" style="display: none;">
+                        <div class="form-group">
+                            <label>Предпочтительная зона работы:</label>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <label><input type="radio" name="zone" value="инфо-стойка"> Инфо-стойка</label>
+                                <label><input type="radio" name="zone" value="детская зона"> Детская зона</label>
+                                <label><input type="radio" name="zone" value="сортировка отходов"> Сортировка отходов</label>
+                                <label><input type="radio" name="zone" value="координация"> Координация</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Опыт волонтёрства:</label>
+                            <textarea id="experience" rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ступень 4: Подтверждение -->
+                <div id="confirmation" style="margin-top: 2rem;">
+                    <h3>Подтверждение</h3>
+                    <div class="form-group" style="text-align: center;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: #e8f5e9; margin: 0 auto; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E8B57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="16"/>
+                                <line x1="8" y1="12" x2="16" y2="12"/>
+                            </svg>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #666;">Загрузите аватар</p>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="rules" required>
+                        <label for="rules">Согласен с правилами фестиваля</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">Хочу получать новости</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1.5rem;">Завершить регистрацию</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" style="padding: 2rem 0; text-align: center;">
+            <p>&copy; 2025 Зелёная волна — Сочи. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Логика отображения дополнительной информации в зависимости от роли
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role');
+
+        if (role === 'участник') {
+            document.getElementById('participant-info').style.display = 'block';
+        } else if (role === 'волонтёр') {
+            document.getElementById('volunteer-info').style.display = 'block';
+        }
+
+        // Адаптивное меню (если нужно)
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+    </script>
+</body>
+</html>
